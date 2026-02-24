@@ -22,11 +22,11 @@ public class CategoryService {
         return repository.findById(id);
     }
 
-    public Category saveCategory(Category category) {
+    public Category save(Category category) {
         return repository.save(category);
     }
 
-    public void deleteCategoryById(Long id) {
+    public void deleteById(Long id) {
         repository.deleteById(id);
     }
 }
