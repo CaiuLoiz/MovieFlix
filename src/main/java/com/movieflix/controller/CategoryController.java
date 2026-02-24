@@ -16,12 +16,10 @@ import java.util.List;
 @RequestMapping("/movieflix/category")
 @RequiredArgsConstructor
 public class CategoryController {
-
-//    @Autowired - Instancia o objeto
+//    @Autowired// - Instancia o objeto
     private final CategoryService categoryService;
-
     @GetMapping
-    public ResponseEntity<List<CategoryResponse>> getAllCategory() {
+    public ResponseEntity<List<CategoryResponse>> findAll() {
         List<Category> categories = categoryService.findAll();
         List<CategoryResponse> list = categories.stream()
             .map(category -> CategoryMapper.toCategoryResponse(category))
@@ -29,7 +27,7 @@ public class CategoryController {
         return ResponseEntity.ok(list);
     }
     @GetMapping("/{id}")
-    public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long id) {
+    public ResponseEntity<CategoryResponse> findById(@PathVariable Long id) {
         return categoryService.findById(id)
                 .map(category -> ResponseEntity.ok(CategoryMapper.toCategoryResponse(category)))
                 .orElse(ResponseEntity.notFound().build());
@@ -40,16 +38,16 @@ public class CategoryController {
         return null; */
     }
     @PostMapping
-    public ResponseEntity<CategoryResponse> saveCateogry(@RequestBody CategoryRequest request) {
+    public ResponseEntity<CategoryResponse> save(@RequestBody CategoryRequest request) {
         Category category = CategoryMapper.toCategory(request);
-        Category savedCategory = categoryService.saveCategory(category);
+        Category savedCategory = categoryService.save(category);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(CategoryMapper.toCategoryResponse(savedCategory));
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCategoryById(@PathVariable Long id) {
-        categoryService.deleteCategoryById(id);
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+        categoryService.deleteById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
