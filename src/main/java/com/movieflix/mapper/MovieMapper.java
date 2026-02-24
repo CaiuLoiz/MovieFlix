@@ -15,7 +15,7 @@ public class MovieMapper {
         List<Category> categories = request.categories().stream()
                 .map(categoryId -> Category.builder().id(categoryId).build())
                 .toList();
-        List<Streaming> streamings = request.categories().stream()
+        List<Streaming> streamings = request.streamings().stream()
                 .map(streamingId -> Streaming.builder().id(streamingId).build())
                 .toList();
         return Movie.builder()
