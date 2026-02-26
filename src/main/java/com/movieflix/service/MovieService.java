@@ -29,8 +29,34 @@ public class MovieService {
         return repository.findAll();
     }
 
+    public List<Movie> findByCategory(Long categoryId) {
+        return repository.findMovieByCategories(List.of(Category.builder().id(categoryId).build()));
+    }
+
     public Optional<Movie> findById(Long id) {
         return repository.findById(id);
+    }
+
+    public Optional<Movie> update(Long id, Movie updateMovie) {
+        Optional<Movie> byId = repository.findById(id);
+        if (byId.isPresent()) {
+            List<Category> categories = this.findCategories(updateMovie.getCategories());
+            List<Streaming> streamings = this.findStreamings(updateMovie.getStreamings());
+            Movie movie = byId.get();
+            movie.setTitle(updateMovie.getTitle());
+            movie.setDescription(updateMovie.getDescription());
+            movie.setReleaseDate(updateMovie.getReleaseDate());
+            movie.setRating(updateMovie.getRating());
+
+            movie.getCategories().clear();
+            movie.getCategories().addAll(categories);
+            movie.getStreamings().clear();
+            movie.getStreamings().addAll(streamings);
+
+            repository.save(movie);
+            return Optional.of(movie);
+        }
+        return Optional.empty();
     }
 
     public List<Category> findCategories(List<Category> categories) {
