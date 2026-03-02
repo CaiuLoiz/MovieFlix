@@ -1,5 +1,6 @@
 package com.movieflix.controller;
 
+import com.movieflix.controller.interfaces.MovieControllerImpl;
 import com.movieflix.controller.request.MovieRequest;
 import com.movieflix.controller.response.MovieResponse;
 import com.movieflix.entity.Movie;
@@ -17,7 +18,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/movieflix/movie")
 @RequiredArgsConstructor
-public class MovieController {
+public class MovieController implements MovieControllerImpl {
 
     private final MovieService service;
 
