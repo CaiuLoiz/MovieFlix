@@ -1,4 +1,4 @@
-package com.movieflix.setup;
+package com.movieflix.config;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;

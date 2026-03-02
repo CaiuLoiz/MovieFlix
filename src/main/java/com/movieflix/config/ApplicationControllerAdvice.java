@@ -1,4 +1,4 @@
-package com.movieflix.setup;
+package com.movieflix.config;
 
 import com.movieflix.exception.UsernameOrPasswordInvalidException;
 import org.springframework.http.HttpStatus;

@@ -8,7 +8,7 @@ import com.movieflix.entity.User;
 import com.movieflix.exception.UsernameOrPasswordInvalidException;
 import com.movieflix.mapper.UserMapper;
 import com.movieflix.service.UserService;
-import com.movieflix.setup.TokenService;
+import com.movieflix.config.TokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
