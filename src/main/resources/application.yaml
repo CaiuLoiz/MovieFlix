@@ -4,16 +4,16 @@ spring:
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/movieflix
-    username: postgres
-    password: 43210
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
-    jpa:
-      database-platform: org.hibernate.dialect.PostgreSQLDialect
-      show-sql: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
 
-    flyway:
-      enabled: true
+  flyway:
+    enabled: true
 
 spring-doc:
   api-docs:
@@ -23,4 +23,4 @@ spring-doc:
 
 movieflix:
   security:
-    secret: "QWERTY789654QUERTI456987"
+    secret: ${SEC_PASSWORD}
